@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QKlinik | Smart Hospital Queue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">Q<span>Klinik</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#booking">Appointment</a>
+    <a href="#hospitals">Hospitals</a>
+  </nav>
+  <a class="emergency" href="tel:108">Call 108</a>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">SMART HEALTHCARE • LESS WAITING</span>
+    <h1>Your Health.<br><span>Your Doctor.</span><br>Your Time.</h1>
+    <p>Book appointments, receive digital tokens and find your hospital room without standing in long queues.</p>
+    <a class="primary-btn" href="#login">Get Started</a>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900"
+         alt="Doctor in a modern hospital">
+    <div class="photo-note">Care that puts patients first</div>
+  </div>
+</section>
+
+<main>
+<section class="panel login-panel" id="login">
+  <div>
+    <span class="eyebrow">PATIENT ACCESS</span>
+    <h2>Welcome to QKlinik</h2>
+    <p>Login to manage your appointments and queue token.</p>
+  </div>
+  <form id="loginForm" class="form-grid">
+    <label>Patient name
+      <input id="loginName" required placeholder="Enter your name">
+    </label>
+    <label>Password
+      <input id="loginPassword" type="password" required minlength="4"
+             placeholder="Enter your password">
+    </label>
+    <button class="primary-btn" type="submit">Login</button>
+    <button class="text-btn" type="button" id="showRegister">New patient? Register here</button>
+  </form>
+</section>
+
+<section class="panel hidden" id="registerPanel">
+  <h2>Create Patient Account</h2>
+  <form id="registerForm" class="form-grid">
+    <label>Full name<input id="regName" required></label>
+    <label>Age<input id="regAge" type="number" min="1" max="120" required></label>
+    <label>Mobile number<input id="regPhone" type="tel" pattern="[0-9]{10}" placeholder="10 digit number" required></label>
+    <label>Password<input id="regPassword" type="password" minlength="4" required></label>
+    <label>Gender
+      <select id="regGender" required>
+        <option value="">Select</option><option>Female</option>
+        <option>Male</option><option>Other</option><option>Prefer not to say</option>
+      </select>
+    </label>
+    <label>Address<input id="regAddress" required placeholder="House / street"></label>
+    <label>District
+      <select id="district" required><option value="">Select district</option></select>
+    </label>
+    <label>Taluk
+      <select id="taluk" required><option value="">Select district first</option></select>
+    </label>
+    <label>Village / City<input id="village" required placeholder="e.g. Nanjangud"></label>
+    <button class="primary-btn" type="submit">Register Patient</button>
+  </form>
+</section>
+
+<section class="dashboard hidden" id="dashboard">
+  <div class="welcome-card">
+    <div>
+      <span class="eyebrow">PATIENT DASHBOARD</span>
+      <h2>Hello, <span id="patientName"></span>!</h2>
+      <p>Your healthcare journey, organised in one place.</p>
+    </div>
+    <button class="outline-btn" id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="quick-grid">
+    <a class="quick-card" href="#booking"><span>📅</span><b>Book Appointment</b><small>Choose your doctor</small></a>
+    <a class="quick-card" href="#queue"><span>🎟️</span><b>My Token</b><small>Check queue position</small></a>
+    <a class="quick-card" href="#reminders"><span>⏰</span><b>Medicine Reminder</b><small>Doctor's instructions</small></a>
+    <a class="quick-card" href="#hospitals"><span>📍</span><b>Find Hospital</b><small>Explore nearby care</small></a>
+  </div>
+</section>
+
+<section class="section" id="doctors">
+  <div class="section-heading">
+    <span class="eyebrow">OUR SPECIALISTS</span>
+    <h2>Find the right doctor</h2>
+    <p>Choose a department to see its sample doctors.</p>
+  </div>
+  <div class="doctor-grid" id="doctorCards"></div>
+</section>
+
+<section class="panel" id="booking">
+  <span class="eyebrow">ONLINE CONSULTATION</span>
+  <h2>Book your appointment</h2>
+  <form id="appointmentForm" class="form-grid">
+    <label>Health concern / department
+      <select id="department" required>
+        <option value="">Choose department</option>
+        <option>General Medicine</option><option>Cardiology</option>
+        <option>Orthopedics</option><option>Dermatology</option>
+        <option>Pediatrics</option><option>Neurology</option>
+        <option>Gynecology</option><option>ENT</option>
+      </select>
+    </label>
+    <label>Preferred doctor
+      <select id="doctor" required><option value="">Select department first</option></select>
+    </label>
+    <label>Hospital
+      <select id="hospital" required>
+        <option value="">Select hospital</option>
+        <option>Krishna Hospital, Nanjangud</option>
+        <option>Apollo Hospital, Nanjangud</option>
+        <option>Government Hospital, Nanjangud</option>
+        <option>Apollo BGS Hospitals, Mysuru</option>
+        <option>Narayana Multispeciality Hospital, Mysuru</option>
+        <option>Manipal Hospital, Mysuru</option>
+        <option>District Hospital, Mysuru</option>
+        <option>Manipal Hospitals, Bengaluru</option>
+        <option>Narayana Health City, Bengaluru</option>
+        <option>Aster CMI Hospital, Bengaluru</option>
+        <option>GIMS Hospital, Kalaburagi</option>
+        <option>United Hospital, Kalaburagi</option>
+        <option>ESIC Medical College & Hospital, Kalaburagi</option>
+      </select>
+    </label>
+    <label>Symptoms
+      <input id="symptoms" required placeholder="Describe your symptoms">
+    </label>
+    <label>How many days have you had symptoms?
+      <input id="duration" required placeholder="e.g. 2 days">
+    </label>
+    <label>Appointment date
+      <input id="appointmentDate" type="date" required>
+    </label>
+    <label>Available time slot
+      <select id="slot" required><option value="">Select doctor first</option></select>
+    </label>
+    <label>Mobile number for reminder
+      <input id="reminderPhone" type="tel" pattern="[0-9]{10}" required>
+    </label>
+    <button class="primary-btn" type="submit">Confirm Appointment</button>
+  </form>
+  <div class="success-box hidden" id="bookingResult"></div>
+</section>
+
+<section class="panel" id="queue">
+  <span class="eyebrow">DIGITAL QUEUE</span>
+  <h2>My appointment and token</h2>
+  <div id="queueDetails"><p>No appointment booked yet.</p></div>
+  <button id="cancelBtn" class="danger-btn hidden">Cancel Appointment</button>
+</section>
+
+<section class="panel" id="reminders">
+  <span class="eyebrow">DOCTOR'S INSTRUCTIONS</span>
+  <h2>Medicine reminders</h2>
+  <p class="notice">Medicine names and instructions must be entered by the treating doctor. QKlinik does not diagnose or recommend medicines automatically.</p>
+  <div id="medicineList"><p>No doctor instructions added yet.</p></div>
+  <form id="reminderForm" class="form-grid">
+    <label>Medicine / instruction entered by doctor
+      <input id="medicineName" required placeholder="Enter exactly as prescribed">
+    </label>
+    <label>Reminder date and time
+      <input id="medicineTime" type="datetime-local" required>
+    </label>
+    <button class="primary-btn" type="submit">Save Reminder</button>
+  </form>
+</section>
+
+<section class="panel" id="hospitals">
+  <span class="eyebrow">HOSPITAL LOCATOR</span>
+  <h2>Find hospitals near you</h2>
+  <p>Allow location access to open a nearby hospital search in Maps.</p>
+  <button class="primary-btn" id="locationBtn">Use my current location</button>
+  <p id="locationStatus" aria-live="polite"></p>
+  <label>Search by city
+    <select id="citySearch">
+      <option>Mysuru</option><option>Nanjangud</option>
+      <option>Bengaluru</option><option>Kalaburagi</option>
+    </select>
+  </label>
+  <button class="outline-btn" id="cityMapBtn">Open hospitals in Maps</button>
+</section>
+
+<section class="emergency-panel">
+  <div><span class="eyebrow">NEED URGENT HELP?</span>
+    <h2>Emergency assistance</h2>
+    <p>For an emergency, call the ambulance service directly.</p>
+  </div>
+  <a href="tel:108" class="emergency big">Call Ambulance 108</a>
+</section>
+</main>
+
+<footer>
+  <b>QKlinik</b> · Smart Hospital Appointment & Queue Management
+  <p>Academic demonstration project. Not a real hospital booking or medical service.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
